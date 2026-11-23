@@ -1,7 +1,7 @@
 <a href="https://mohamad-liyaghi.ir">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Mohamad Liyaghi, Software Engineer (AI) at Zebracat. Python, TypeScript, Go. mohamad-liyaghi.ir">
+    <img src="assets/banner-light.png" alt="Mohamad Liyaghi. Software engineer at Zebracat. Backend, AI, weekly essays. mohamad-liyaghi.ir">
   </picture>
 </a>
 
@@ -49,6 +49,6 @@ All of it at **[medium.com/@el_mohamad](https://medium.com/@el_mohamad)**.
 ## Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=3a362e&amp;ring=e6a263&amp;fire=e6a263&amp;currStreakNum=f3eee4&amp;sideNums=f3eee4&amp;currStreakLabel=e6a263&amp;sideLabels=b9b2a5&amp;dates=8c867b">
-  <img src="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=ddd6c9&amp;ring=a75a28&amp;fire=a75a28&amp;currStreakNum=1b1915&amp;sideNums=1b1915&amp;currStreakLabel=a75a28&amp;sideLabels=4f4a42&amp;dates=6f695f" alt="Mohamad Liyaghi's GitHub contributions: total, current streak and longest streak" width="495">
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=22332d&amp;ring=c8f06b&amp;fire=c8f06b&amp;currStreakNum=e3ece6&amp;sideNums=e3ece6&amp;currStreakLabel=c8f06b&amp;sideLabels=93a79d&amp;dates=7d9188">
+  <img src="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=d3ddd6&amp;ring=466f00&amp;fire=466f00&amp;currStreakNum=0d1b17&amp;sideNums=0d1b17&amp;currStreakLabel=466f00&amp;sideLabels=4c5f57&amp;dates=5e7068" alt="Mohamad Liyaghi's GitHub contributions: total, current streak and longest streak" width="495">
 </picture>
