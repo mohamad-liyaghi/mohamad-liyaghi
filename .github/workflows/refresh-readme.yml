@@ -1,0 +1,41 @@
+name: Refresh README
+
+# Pulls the newest Medium posts and current star counts into README.md.
+# scripts/update_readme.py leaves a section alone when its source is down,
+# so a failed fetch means no commit, never a broken profile.
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-readme
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update generated sections
+        run: python3 -I scripts/update_readme.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README.md is already current."
+            exit 0
+          fi
+          git config user.name "Mohamad Liyaghi"
+          git config user.email "liaghimohamad69@gmail.com"
+          git add README.md
+          git commit -m "Refresh latest articles and star counts"
+          git push
