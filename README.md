@@ -1,55 +1,54 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Mohamad Liyaghi — Software Engineer · AI at Zebracat">
-</picture>
+<a href="https://mohamad-liyaghi.ir">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner-light.png" alt="Mohamad Liyaghi, Software Engineer (AI) at Zebracat. Python, TypeScript, Go. mohamad-liyaghi.ir">
+  </picture>
+</a>
 
-A prompt is cheap. Getting a video out of it, every time, is the job. I work
-on that path at **[Zebracat](https://www.zebracat.ai)**: queues that survive a
-dead worker, model output that has to pass a schema, and Remotion templates
-that ship like code.
+<samp>[mohamad-liyaghi.ir](https://mohamad-liyaghi.ir) · [medium](https://medium.com/@el_mohamad) · [linkedin](https://www.linkedin.com/in/mohamad-liyaghi/) · [telegram](https://t.me/El_mohamad) · [liaghimohamad69@gmail.com](mailto:liaghimohamad69@gmail.com)</samp>
 
-Five years of Python, mostly backend, full-stack when the work needs it.
+I'm a software engineer at **[Zebracat](https://www.zebracat.ai)**, an AI video generation product. I work on the backend and AI side, from the request a user sends to the video they get back, and on the frontend when a feature needs both.
 
-- **Backend** — Python, Go, Django/DRF, FastAPI, Celery, RabbitMQ, asyncio
-- **Models** — LLM APIs, structured output, tool calling, RAG, vector search
-- **Frontend** — React, TypeScript, Tailwind, Remotion
-- **Data & infra** — PostgreSQL, PostGIS, Redis, Elasticsearch, Docker, Kubernetes, AWS
+Before that it was five years of mostly backend Python: Django and FastAPI services, background jobs, search, and enough tracing to find out why something broke. These days I also write about building with LLMs.
+
+- **Backend**: Python, Go, Django, FastAPI, Celery, PostgreSQL, Redis, Elasticsearch
+- **AI**: LLM APIs, structured output, tool calling, RAG, evals
+- **Frontend and infra**: TypeScript, React, Tailwind, Docker, Kubernetes, AWS
 
 ## Open source
 
-| Project | | |
-| --- | --- | --- |
-| **[FoodAnywhere](https://github.com/mohamad-liyaghi/FoodAnywhere)** | ★ 40 | Nearby restaurants, orders through the kitchen. PostGIS for search, Celery for the slow work, and a trace that follows an order from the request to the worker that finishes it. |
-| **[fast-commerce](https://github.com/mohamad-liyaghi/fast-commerce)** | ★ 22 | Async store API built for throughput — clean boundaries, background processing, and tests that block a bad deploy. |
-| **[AcademyMaster](https://github.com/mohamad-liyaghi/AcademyMaster)** | ★ 21 | An academy's API: who can see what, and jobs that run on a schedule. |
-| **[Tsuna-Streaming](https://github.com/mohamad-liyaghi/Tsuna-Streaming)** | ★ 16 | Video and music streaming, with the expensive processing off the request path. |
-| **[telegram-to-rubika-uploader](https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader)** | ★ 14 | Go tool that moves files up to 2 GB straight between two platforms, so nobody burns bandwidth re-uploading what they already sent. |
-| **[FastQuora](https://github.com/mohamad-liyaghi/FastQuora)** | ★ 11 | Ask and answer on FastAPI. Elasticsearch on the search path, Redis for cache, tracing through both. |
+- **[web-orchestrator](https://github.com/mohamad-liyaghi/web-orchestrator)** · [play it in the browser](https://mohamad-liyaghi.ir/web-orchestrator/)<br>Play an orchestra with your hands and your mouth. Hand tracking, face tracking and the audio engine all run on your device; nothing leaves it.
 
-## GitHub activity
+- **[FoodAnywhere](https://github.com/mohamad-liyaghi/FoodAnywhere)** · ★ 40<br>Find restaurants nearby and follow an order through the kitchen. PostGIS for the search, Celery for the slow work, and a trace from the request to the worker that finishes it.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;theme=github-dark-blue&amp;hide_border=true">
-  <img src="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true" alt="Mohamad Liyaghi's GitHub contribution streak" width="495">
-</picture>
+- **[fast-commerce](https://github.com/mohamad-liyaghi/fast-commerce)** · ★ 22<br>An async store API on FastAPI, with background jobs off the request path and tests that block a bad deploy.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=mohamad-liyaghi&amp;theme=github_dark">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=mohamad-liyaghi&amp;theme=github" alt="Mohamad Liyaghi's GitHub contribution chart" width="700">
-</picture>
+- **[AcademyMaster](https://github.com/mohamad-liyaghi/AcademyMaster)** · ★ 21<br>An API for running an academy: who can see what, and jobs that run on a schedule.
+
+- **[Tsuna-Streaming](https://github.com/mohamad-liyaghi/Tsuna-Streaming)** · ★ 16<br>Video and music streaming, with the expensive processing kept out of the request.
+
+- **[telegram-to-rubika-uploader](https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader)** · ★ 14<br>A Go tool that moves files up to 2 GB from Telegram to Rubika server to server, so nobody spends bandwidth uploading the same file twice.
+
+- **[FastQuora](https://github.com/mohamad-liyaghi/FastQuora)** · ★ 11<br>Questions and answers on FastAPI. Elasticsearch on the search path, Redis for cache, tracing through both.
 
 ## Writing
 
-On agents, models, and the money around shipping them.
+Notes on shipping LLM features that hold up outside a demo.
 
-- [Stop Being a Feature Factory: The Engineer's Other Job Is Reading the Money](https://medium.com/@el_mohamad/stop-being-a-feature-factory-the-engineers-other-job-is-reading-the-money-f95653b9c3ff)
-- [Stop Being the Bottleneck: The Engineer's New Job in the Age of Coding Agents](https://medium.com/@el_mohamad/stop-being-the-bottleneck-the-engineers-new-job-in-the-age-of-coding-agents-9fb50db04d74)
-- [Stop Being Your Product's Night Shift: How an Agent Squad Actually Works](https://medium.com/@el_mohamad/stop-being-your-products-night-shift-how-an-agent-squad-actually-works-9fb5b2f9718a)
-- [Stop Treating Open Source Models as a Downgrade: How Model Routing Actually Works](https://medium.com/@el_mohamad/stop-treating-open-source-models-as-a-downgrade-how-model-routing-actually-works-3891150cbc97)
-- [Stop Treating Embeddings as Meaning: How Vector Spaces Actually Work](https://medium.com/@el_mohamad/stop-treating-embeddings-as-meaning-how-vector-spaces-actually-work-c7a5240723cb)
+<!-- MEDIUM:START -->
+- [Stop Treating RAG and AI Agents Like Magic](https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209) · Nov 21, 2026
+- [Stop Treating Prompt Engineering Like Guesswork](https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9) · Nov 14, 2026
+- [Stop Choosing LLMs by Leaderboard Scores](https://medium.com/@el_mohamad/stop-choosing-llms-by-leaderboard-scores-136ffd1dffec) · Nov 7, 2026
+- [Stop Treating LLM Evaluation Like a Vibe Check](https://medium.com/@el_mohamad/stop-treating-llm-evaluation-like-a-vibe-check-29408c043349) · Nov 1, 2026
+- [Stop Treating LLMs as Black Boxes: How Outputs Work](https://medium.com/@el_mohamad/stop-treating-llms-as-black-boxes-how-outputs-work-d23b7bad6bf6) · Oct 24, 2026
+- [Stop Treating AI Demos as Products: AI Engineering](https://medium.com/@el_mohamad/stop-treating-ai-demos-as-products-ai-engineering-21b200d65fec) · Oct 17, 2026
+<!-- MEDIUM:END -->
 
-Everything at **[medium.com/@el_mohamad](https://medium.com/@el_mohamad)**.
+All of it at **[medium.com/@el_mohamad](https://medium.com/@el_mohamad)**.
 
-## Elsewhere
+## Activity
 
-**[mohamad-liyaghi.ir](https://mohamad-liyaghi.ir)** · [LinkedIn](https://www.linkedin.com/in/mohamad-liyaghi/) · [Medium](https://medium.com/@el_mohamad) · [Telegram](https://t.me/El_mohamad) · [liaghimohamad69@gmail.com](mailto:liaghimohamad69@gmail.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=3a362e&amp;ring=e6a263&amp;fire=e6a263&amp;currStreakNum=f3eee4&amp;sideNums=f3eee4&amp;currStreakLabel=e6a263&amp;sideLabels=b9b2a5&amp;dates=8c867b">
+  <img src="https://streak-stats.demolab.com/?user=mohamad-liyaghi&amp;hide_border=true&amp;disable_animations=true&amp;background=00000000&amp;stroke=ddd6c9&amp;ring=a75a28&amp;fire=a75a28&amp;currStreakNum=1b1915&amp;sideNums=1b1915&amp;currStreakLabel=a75a28&amp;sideLabels=4f4a42&amp;dates=6f695f" alt="Mohamad Liyaghi's GitHub contributions: total, current streak and longest streak" width="495">
+</picture>
