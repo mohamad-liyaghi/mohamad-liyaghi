@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="{{name}}, {{role}} at {{employer}}. {{site}}">
+  <style>
+    @import url('{{font_stylesheet}}');
+    .display { font-family: {{font_display}}; }
+    .sans { font-family: {{font_sans}}; }
+    .mono { font-family: {{font_mono}}; }
+  </style>
+  <defs>
+    <clipPath id="card"><rect width="1200" height="300" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="300" fill="{{background}}"/>
+    <!-- right-hand panel, quiet surface tone -->
+    <rect x="840" y="0" width="360" height="300" fill="{{surface}}"/>
+    <line x1="840" y1="0" x2="840" y2="300" stroke="{{border}}" stroke-width="1"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="13.5" fill="none" stroke="{{border}}"/>
+
+  <!-- identity -->
+  <text x="64" y="72" class="mono" font-size="13" letter-spacing="2.4" fill="{{muted}}">{{site_upper}}</text>
+  <text x="60" y="160" class="display" font-size="88" fill="{{text}}" letter-spacing="-1">{{name}}</text>
+  <path d="M68 186 C 170 179, 300 180, 412 177" fill="none" stroke="{{accent}}" stroke-width="3" stroke-linecap="round"/>
+  <text x="64" y="232" class="sans" font-size="22" font-weight="500" fill="{{text}}">{{role}}<tspan fill="{{muted}}" font-weight="400"> at </tspan><tspan fill="{{accent}}">{{employer}}</tspan></text>
+
+  <!-- tags -->
+  <text x="1136" y="72" class="mono" font-size="13" letter-spacing="2.4" fill="{{muted}}" text-anchor="end">{{tags_top}}</text>
+  <text x="1136" y="232" class="mono" font-size="13" letter-spacing="2.4" fill="{{muted}}" text-anchor="end">{{tags_bottom}}</text>
+</svg>
