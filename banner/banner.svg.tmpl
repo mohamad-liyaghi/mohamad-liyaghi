@@ -1,40 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="{{width}}" height="{{height}}" viewBox="0 0 {{width}} {{height}}">
   <!--
-    Profile banner, same family as the site's OG card (scripts/og/og.html in
-    mohamad-liyaghi.github.io). {{name}} is filled from tokens.json and
-    {{{raw}}} is inserted unescaped. Rendered by banner/build.py.
+    Profile banner, the site's masthead in miniature: the name set like the
+    site's stem word "Stop" (Mona Sans 900, width 75%, a solid lime bar
+    exactly as wide as the word), one plain line, and the host.
+    Lime is a marker only: no lime text, no gradient, glow or pattern.
+    {{name}} is filled from tokens.json and {{{raw}}} is inserted unescaped.
+    Rendered by banner/build.py.
   -->
   <style>
     {{{font_faces}}}
-    .name { font-family: {{font_display}}; font-weight: 780; font-stretch: 125%; letter-spacing: -0.035em; }
-    .body { font-family: {{font_body}}; font-weight: 500; font-stretch: 105%; }
   </style>
   <defs>
-    <clipPath id="card"><rect width="{{width}}" height="{{height}}" rx="14"/></clipPath>
+    <clipPath id="card"><rect width="{{width}}" height="{{height}}" rx="12"/></clipPath>
   </defs>
 
   <g clip-path="url(#card)">
     <rect width="{{width}}" height="{{height}}" fill="{{background}}"/>
-    <!-- dot lattice with one lens, as on the site's hero -->
-    <g>{{{lattice}}}</g>
+    <foreignObject x="0" y="0" width="{{width}}" height="{{height}}">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="box-sizing: border-box; width: {{width}}px; height: {{height}}px; padding: 50px 64px 0; font-family: {{font}}; color: {{ink}}; display: flex; flex-direction: column;">
+        <div style="align-self: flex-end; font-size: 25px; font-weight: 550; line-height: 1; color: {{muted}};">{{site}}</div>
+        <!-- inline-block, so the bar below is exactly as wide as the name -->
+        <div style="display: inline-block; align-self: flex-start; margin-top: 22px; font-size: 158px; font-weight: 900; white-space: nowrap; font-stretch: 75%; letter-spacing: -0.01em; line-height: 0.85;">
+          {{name}}
+          <div style="height: 14px; margin-top: 32px; background: {{mark}};"></div>
+        </div>
+        <div style="margin-top: 30px; font-size: 38px; font-weight: 450; line-height: 1.2;">{{role}} <span style="color: {{muted}};">{{tagline}}</span></div>
+      </div>
+    </foreignObject>
   </g>
-  <rect x="0.5" y="0.5" width="{{width_inner}}" height="{{height_inner}}" rx="13.5" fill="none" stroke="{{line}}"/>
-
-  <!-- mark: the site's dot grid with its lime lens dot -->
-  <g transform="translate(52 36) scale(1.25)">
-    <g fill="{{muted}}">
-      <circle cx="7" cy="16" r="1.9"/><circle cx="7" cy="25" r="1.9"/><circle cx="16" cy="25" r="1.9"/>
-      <circle cx="7" cy="7" r="2.3"/><circle cx="16" cy="16" r="2.6"/><circle cx="25" cy="25" r="2.3"/>
-      <circle cx="16" cy="7" r="3"/><circle cx="25" cy="16" r="3"/>
-    </g>
-    <circle cx="25" cy="7" r="5" fill="{{accent_fill}}"/>
-  </g>
-  <text x="1144" y="64" class="body" font-size="21" font-weight="450" fill="{{muted}}" text-anchor="end">{{site}}</text>
-
-  <text class="name" font-size="118" fill="{{text}}">
-    <tspan x="52" y="206">{{name_first}}</tspan>
-    <tspan x="52" y="307">{{name_last}}</tspan>
-  </text>
-
-  <text x="56" y="366" class="body" font-size="27" fill="{{text}}">{{role}}<tspan fill="{{muted}}"> {{tagline}}</tspan></text>
+  <rect x="0.5" y="0.5" width="{{width_inner}}" height="{{height_inner}}" rx="11.5" fill="none" stroke="{{line}}"/>
 </svg>

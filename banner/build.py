@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import re
 import shutil
@@ -32,46 +31,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 WIDTH, HEIGHT, SCALE = 1200, 400, 2
 
-# Dot lattice, the same recipe as the site's OG card: a grid of small dots
-# that swell, push outward and shift toward the accent around one lens.
-GAP = 24
-LENS_X, LENS_Y, LENS_R = 930, 205, 150
-# Keep the lattice out from behind the site label in the top-right corner.
-QUIET = (880, 30, 1176, 86)  # x0, y0, x1, y1
-
-
 def hex_rgb(value: str) -> tuple[int, int, int]:
     v = value.lstrip("#")
     return int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16)
-
-
-def lattice(base: str, accent: str) -> str:
-    b, a = hex_rgb(base), hex_rgb(accent)
-    dots = []
-    y = GAP / 2
-    while y < HEIGHT:
-        x = GAP / 2
-        while x < WIDTH:
-            if QUIET[0] <= x <= QUIET[2] and QUIET[1] <= y <= QUIET[3]:
-                x += GAP
-                continue
-            dx, dy = x - LENS_X, y - LENS_Y
-            d = math.hypot(dx, dy) or 1.0
-            # Like the site's hero: full strength beside the name, fading out
-            # toward the subtitle so swollen dots never sit under text.
-            zone = min(1.0, max(0.0, (HEIGHT * 0.8 - y) / (HEIGHT * 0.2)))
-            k = math.exp(-(d * d) / (2 * LENS_R * LENS_R * 0.35)) * zone
-            px, py = x + dx / d * k * 14, y + dy / d * k * 14
-            r = 1.2 + k * 3.4
-            mix = min(1.0, k * 1.15)
-            col = "#%02x%02x%02x" % tuple(round(b[i] + (a[i] - b[i]) * mix) for i in range(3))
-            dots.append(
-                f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r:.2f}" fill="{col}" '
-                f'fill-opacity="{0.6 + 0.4 * k:.2f}"/>'
-            )
-            x += GAP
-        y += GAP
-    return "".join(dots)
 
 
 def font_faces(files: dict[str, str]) -> str:
@@ -82,7 +44,7 @@ def font_faces(files: dict[str, str]) -> str:
             sys.exit(f"font file missing: {path}")
         rules.append(
             f'@font-face {{ font-family: "{family}"; src: url("{path.as_uri()}") format("woff2"); '
-            "font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }"
+            "font-weight: 400 900; font-stretch: 75% 100%; font-display: block; }"
         )
     return "\n    ".join(rules)
 
@@ -191,12 +153,11 @@ def main() -> None:
         "width": str(WIDTH), "height": str(HEIGHT),
         "width_inner": str(WIDTH - 1), "height_inner": str(HEIGHT - 1),
         "font_faces": font_faces(tokens["fonts"]["files"]),
-        "font_display": tokens["fonts"]["display"],
-        "font_body": tokens["fonts"]["body"],
+        "font": tokens["fonts"]["family"],
     }
     with tempfile.TemporaryDirectory() as tmp:
         for theme, colors in tokens["themes"].items():
-            values = {**shared, **colors, "lattice": lattice(colors["line_strong"], colors["accent"])}
+            values = {**shared, **colors}
             svg = (args.out if args.keep_svg else Path(tmp)) / f"banner-{theme}.svg"
             png = args.out / f"banner-{theme}.png"
             svg.write_text(fill(template, values), encoding="utf-8")

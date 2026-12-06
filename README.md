@@ -1,11 +1,11 @@
-<a href="https://mohamad-liyaghi.ir">
+<a href="https://elmohamad.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Mohamad Liyaghi. Software engineer at Zebracat. Backend, AI, weekly essays. mohamad-liyaghi.ir">
+    <img src="assets/banner-light.png" alt="Mohamad Liyaghi. Software engineer at Zebracat. Backend, AI, weekly essays. elmohamad.dev">
   </picture>
 </a>
 
-<samp>[mohamad-liyaghi.ir](https://mohamad-liyaghi.ir) · [résumé](https://mohamad-liyaghi.ir/cv.html) · [medium](https://medium.com/@el_mohamad) · [linkedin](https://www.linkedin.com/in/mohamad-liyaghi/) · [telegram](https://t.me/El_mohamad) · [liaghimohamad69@gmail.com](mailto:liaghimohamad69@gmail.com)</samp>
+<samp>[elmohamad.dev](https://elmohamad.dev) · [résumé](https://elmohamad.dev/cv.html) · [medium](https://medium.com/@el_mohamad) · [linkedin](https://www.linkedin.com/in/mohamad-liyaghi/) · [telegram](https://t.me/El_mohamad) · [liaghimohamad69@gmail.com](mailto:liaghimohamad69@gmail.com)</samp>
 
 I'm a software engineer at **[Zebracat](https://www.zebracat.ai)**, an AI video generation product. I build its backend and AI features, and the frontend when a feature needs both.
 
@@ -23,7 +23,7 @@ I've written Python for five years, mostly Django and FastAPI services with back
 
 - **[telegram-to-rubika-uploader](https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader)** · ★ 14<br>A Go tool that sends files up to 2 GB from Telegram straight to Rubika, so nobody uploads the same file twice.
 
-- **[web-orchestrator](https://github.com/mohamad-liyaghi/web-orchestrator)** · [play it in the browser](https://mohamad-liyaghi.ir/web-orchestrator/)<br>Play an orchestra with your hands and your mouth. Hand tracking, face tracking and the audio engine run on your device, and no video or sound leaves it.
+- **[web-orchestrator](https://github.com/mohamad-liyaghi/web-orchestrator)** · [play it in the browser](https://elmohamad.dev/web-orchestrator/)<br>Play an orchestra with your hands and your mouth. Hand tracking, face tracking and the audio engine run on your device, and no video or sound leaves it.
 
 ## Open source at work
 

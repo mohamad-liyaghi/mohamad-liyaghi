@@ -1,3 +1,4 @@
 mona-sans-latin.woff2 is Mona Sans, Copyright (c) 2023 GitHub, Inc., used under the
 SIL Open Font License 1.1 (https://openfontlicense.org). Copied from the site
-(mohamad-liyaghi.github.io, public/fonts) so the banner uses the same files.
+(mohamad-liyaghi.github.io, public/fonts) so the banner uses the same file: a
+Latin subset cut to width 75-100 and weight 400-900.
