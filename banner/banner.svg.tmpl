@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="{{width}}" height="{{height}}" viewBox="0 0 {{width}} {{height}}">
   <!--
-    Profile banner in the site's Cobalt Stage direction: the mark and name,
+    Profile banner in the site's Cobalt Stage direction: the butterfly mark
+    (the same paths as the site's scripts/og/mark.js) and name,
     the two-tone headline with the accent on its last phrase, the host, and
     three of his real screens on a tilted stage bleeding off the right edge
     under one cobalt glow. No green.
@@ -21,7 +22,7 @@
 
     .copy { position: absolute; left: 64px; top: 0; bottom: 4px; width: 820px; display: flex; flex-direction: column; justify-content: center; }
     .who { display: flex; align-items: center; gap: 16px; }
-    .who svg { width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 10px 30px -8px rgba({{glow}}, .9); }
+    .who svg { width: 58px; height: 58px; filter: drop-shadow(0 6px 18px rgba({{glow}}, {{mark_glow}})); }
     .who b { font-size: 38px; font-weight: 600; letter-spacing: -.02em; }
     h1 { margin-top: 28px; font-weight: 650; font-size: 70px; line-height: 1.04; letter-spacing: -.045em; white-space: nowrap; }
     h1 span { display: block; }
@@ -58,7 +59,7 @@
 
         <div class="copy">
           <div class="who">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#3d5cff"/><path d="M16 48V16L28 36L40 16V48H52" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="fore" x1="0" y1="4" x2="0" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{{mark_fore_top}}"/><stop offset="1" stop-color="{{mark_fore}}"/></linearGradient></defs><path fill="url(#fore)" d="M2 32V4A28 28 0 0 1 30 32ZM62 32V4A28 28 0 0 0 34 32Z"/><path fill="{{mark_hind}}" d="M6 36H30L26 60A34 34 0 0 1 6 36ZM58 36H34L38 60A34 34 0 0 0 58 36Z"/></svg>
             <b>{{name}}</b>
           </div>
           <h1><span>{{headline}}</span><span class="dim">{{headline_dim}} <em class="hi" style="font-style: normal;">{{headline_accent}}</em></span></h1>
