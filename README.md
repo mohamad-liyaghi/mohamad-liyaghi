@@ -9,7 +9,7 @@
 
 I'm a software engineer at **[Zebracat](https://www.zebracat.ai)**, an AI video generation product. I build its backend and AI features, and the frontend when a feature needs both.
 
-I've written Python for five years, mostly Django and FastAPI services with background jobs, search, and enough tracing to find out why something broke. Some Go too. Most Saturdays I publish an essay about building with LLMs.
+I've written Python for five years, mostly Django and FastAPI services with background jobs, search, and enough tracing to find out why something broke. Some Go too. Most Saturdays I publish an article about building with LLMs.
 
 <samp>Python · Go · Django · FastAPI · Celery · PostgreSQL · Redis · Elasticsearch · LLM APIs · RAG · TypeScript · React · Docker · Kubernetes</samp>
 
@@ -19,9 +19,9 @@ I've written Python for five years, mostly Django and FastAPI services with back
 
 - **[fast-commerce](https://github.com/mohamad-liyaghi/fast-commerce)** · ★ 22<br>A store API on FastAPI. Background jobs stay off the request path, and the test suite runs in CI before a deploy.
 
-- **[FastQuora](https://github.com/mohamad-liyaghi/FastQuora)** · ★ 11<br>Questions and answers on FastAPI, with Elasticsearch for search, Redis for cache, and tracing through both.
+- **[AcademyMaster](https://github.com/mohamad-liyaghi/AcademyMaster)** · ★ 21<br>An academy's courses, teachers and enrolments in one Django API, with separate access for admins, managers, teachers and students. Celery runs the scheduled jobs.
 
-- **[telegram-to-rubika-uploader](https://github.com/mohamad-liyaghi/telegram-to-rubika-uploader)** · ★ 14<br>A Go tool that sends files up to 2 GB from Telegram straight to Rubika, so nobody uploads the same file twice.
+- **[FastQuora](https://github.com/mohamad-liyaghi/FastQuora)** · ★ 11<br>Questions and answers on FastAPI, with Elasticsearch for search, Redis for cache, and tracing through both.
 
 - **[web-orchestrator](https://github.com/mohamad-liyaghi/web-orchestrator)** · [play it in the browser](https://elmohamad.dev/web-orchestrator/)<br>Play an orchestra with your hands and your mouth. Hand tracking, face tracking and the audio engine run on your device, and no video or sound leaves it.
 

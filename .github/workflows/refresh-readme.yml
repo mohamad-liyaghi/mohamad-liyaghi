@@ -2,11 +2,11 @@ name: Refresh README
 
 # How the Writing list stays current
 #
-# Every Monday the site repo's "Sync essays" job (mohamad-liyaghi.github.io,
+# Every Monday the site repo's article sync (mohamad-liyaghi.github.io,
 # .github/workflows/articles.yml, 06:00 UTC) merges new Medium posts into
 # src/data/articles.json, the one archive the site and both résumés are built
 # from. This job runs at 06:10 UTC, waits for that one to finish, and copies
-# the five newest essays from the same archive into README.md, so the profile,
+# the five newest articles from the same archive into README.md, so the profile,
 # the site and the CVs always list the same posts. It also refreshes the star
 # counts and points site links at the host in banner/tokens.json.
 #
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Wait for this week's essay sync on the site
+      - name: Wait for this week's article sync on the site
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -51,7 +51,7 @@ jobs:
             esac
             sleep 60
           done
-          echo "::warning::the site's essay sync did not finish in time; using the archive as it is"
+          echo "::warning::the site's article sync did not finish in time; using the archive as it is"
 
       - name: Update generated sections
         run: python3 -I scripts/update_readme.py

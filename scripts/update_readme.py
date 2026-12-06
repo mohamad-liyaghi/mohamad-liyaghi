@@ -2,7 +2,7 @@
 """Refresh the generated parts of README.md.
 
 * The block between <!-- MEDIUM:START --> and <!-- MEDIUM:END --> gets the
-  newest essays from the site's archive, src/data/articles.json in
+  newest articles from the site's archive, src/data/articles.json in
   mohamad-liyaghi/mohamad-liyaghi.github.io. That file is the one source for
   the site, both résumés and this README; the site's Monday job merges the
   Medium feed into it at 06:00 UTC. Nothing here reads Medium itself.
@@ -84,7 +84,7 @@ def medium_block() -> str | None:
         if not isinstance(items, list):
             raise ValueError("items is not a list")
     except Exception as exc:  # network, HTTP or JSON error
-        warn(f"Essay archive unavailable, keeping the current list ({exc})")
+        warn(f"Article archive unavailable, keeping the current list ({exc})")
         return None
 
     posts = []
@@ -95,7 +95,7 @@ def medium_block() -> str | None:
         if not (title and link and day):
             continue
         if not POST_LINK_RE.match(link):
-            warn(f"Skipping an essay with an unexpected link: {link!r}")
+            warn(f"Skipping an article with an unexpected link: {link!r}")
             continue
         try:
             when = date.fromisoformat(day)
@@ -104,7 +104,7 @@ def medium_block() -> str | None:
         posts.append((when, str(item.get("id") or ""), title, link))
 
     if len(posts) < POSTS:
-        warn(f"The archive had {len(posts)} usable essays, keeping the current list")
+        warn(f"The archive had {len(posts)} usable articles, keeping the current list")
         return None
 
     # The site's order: newest first, ties by id.
