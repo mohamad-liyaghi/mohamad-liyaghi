@@ -25,6 +25,14 @@ I've written Python for five years, mostly Django and FastAPI services with back
 
 - **[web-orchestrator](https://github.com/mohamad-liyaghi/web-orchestrator)** · [play it in the browser](https://mohamad-liyaghi.ir/web-orchestrator/)<br>Play an orchestra with your hands and your mouth. Hand tracking, face tracking and the audio engine run on your device, and no video or sound leaves it.
 
+## Open source at work
+
+Zebracat's developer tools are public, and I maintain them.
+
+- **[zebracat-cli](https://github.com/zebracatai/zebracat-cli)**<br>Make, edit, translate and publish videos from a terminal. Go.
+- **[zebracat-python](https://github.com/zebracatai/zebracat-python)** and **[zebracat-node](https://github.com/zebracatai/zebracat-node)**<br>The official SDKs, on PyPI and npm.
+- **[skills](https://github.com/zebracatai/skills)**<br>Agent skills and MCP setup for Claude Code, Cursor, Codex and Gemini CLI.
+
 ## Writing
 
 Notes on shipping LLM features that hold up outside a demo.
