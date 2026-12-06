@@ -1,11 +1,19 @@
 name: Refresh README
 
-# Every Monday at 06:10 UTC: pulls the five newest Medium posts and the
-# current star counts into README.md, and points site links at the host in
-# banner/tokens.json. Posts go out on Saturdays, so Monday catches each one.
-# scripts/update_readme.py leaves a section alone when its source is down,
-# so a failed fetch means no commit, never a broken profile.
-# Run it by hand from the Actions tab (workflow_dispatch) at any time.
+# How the Writing list stays current
+#
+# Every Monday the site repo's "Sync essays" job (mohamad-liyaghi.github.io,
+# .github/workflows/articles.yml, 06:00 UTC) merges new Medium posts into
+# src/data/articles.json, the one archive the site and both résumés are built
+# from. This job runs at 06:10 UTC, waits for that one to finish, and copies
+# the five newest essays from the same archive into README.md, so the profile,
+# the site and the CVs always list the same posts. It also refreshes the star
+# counts and points site links at the host in banner/tokens.json.
+#
+# scripts/update_readme.py (standard library only) leaves a section alone
+# when its source is down, and nothing is committed unless README.md changed.
+# Commits are authored as Mohamad Liyaghi. Run it by hand from the Actions
+# tab (workflow_dispatch) at any time.
 
 on:
   schedule:
@@ -22,9 +30,28 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+
+      - name: Wait for this week's essay sync on the site
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Scheduled runs can start late, so give the site's job up to
+          # 30 minutes to appear and finish; then go on with what is there.
+          today=$(date -u +%F)
+          for _ in $(seq 1 30); do
+            run=$(gh run list -R mohamad-liyaghi/mohamad-liyaghi.github.io -w articles.yml -L 1 \
+              --json status,createdAt -q '.[0] | "\(.createdAt[:10]) \(.status)"' 2> /dev/null || true)
+            echo "latest site sync: ${run:-none}"
+            case "$run" in
+              "$today completed") exit 0 ;;
+            esac
+            sleep 60
+          done
+          echo "::warning::the site's essay sync did not finish in time; using the archive as it is"
 
       - name: Update generated sections
         run: python3 -I scripts/update_readme.py
