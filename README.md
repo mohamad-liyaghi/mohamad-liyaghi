@@ -1,7 +1,7 @@
 <a href="https://elmohamad.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Mohamad Liyaghi. Software engineer at Zebracat. Backend, AI, weekly essays. elmohamad.dev">
+    <img src="assets/banner-light.png" alt="Mohamad Liyaghi, backend and AI engineer: still shipping every week. Software engineer at Zebracat. elmohamad.dev">
   </picture>
 </a>
 

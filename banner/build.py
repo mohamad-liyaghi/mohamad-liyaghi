@@ -5,8 +5,10 @@
     python3 banner/build.py --out /tmp/b    # somewhere else, to look first
 
 Every theme in tokens.json becomes banner-<theme>.png, rendered by headless
-Chrome at 2x (2400x800) so it stays sharp on retina screens. The README embeds
+Chrome at 2x (2560x800) so it stays sharp on retina screens. The README embeds
 PNGs because GitHub shows SVGs through <img>, where web fonts never load.
+The three screens in img/ are inlined as data URIs, so they are painted
+before the screenshot.
 
 To re-theme: edit the colours or text in tokens.json and run this again.
 Needs Google Chrome or Chromium (set CHROME=/path/to/chrome if it is not on
@@ -16,6 +18,7 @@ PATH). Standard library only.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -29,7 +32,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-WIDTH, HEIGHT, SCALE = 1200, 400, 2
+WIDTH, HEIGHT, SCALE = 1280, 400, 2
 
 def hex_rgb(value: str) -> tuple[int, int, int]:
     v = value.lstrip("#")
@@ -44,9 +47,20 @@ def font_faces(files: dict[str, str]) -> str:
             sys.exit(f"font file missing: {path}")
         rules.append(
             f'@font-face {{ font-family: "{family}"; src: url("{path.as_uri()}") format("woff2"); '
-            "font-weight: 400 900; font-stretch: 75% 100%; font-display: block; }"
+            "font-weight: 100 900; font-display: block; }"
         )
     return "\n    ".join(rules)
+
+
+def data_uris(files: dict[str, str]) -> dict[str, str]:
+    kinds = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"}
+    out = {}
+    for key, rel in files.items():
+        path = (HERE / rel).resolve()
+        if not path.is_file():
+            sys.exit(f"image missing: {path}")
+        out[key] = f"data:{kinds[path.suffix.lower()]};base64," + base64.b64encode(path.read_bytes()).decode()
+    return out
 
 
 def fill(template: str, values: dict[str, str]) -> str:
@@ -123,13 +137,14 @@ def png_pixels(path: Path) -> tuple[int, list[bytearray]]:
 
 def looks_complete(png: Path, background: str) -> bool:
     """Spot-check that the card was fully painted: transparent corner, and
-    plain background along the bottom edge where nothing else is drawn."""
+    plain background along the bottom edge under the text, where nothing
+    else is drawn (the stage covers the right-hand side)."""
     bpp, rows = png_pixels(png)
     bg = hex_rgb(background)
     h, w = len(rows), len(rows[0]) // bpp
     if bpp == 4 and rows[0][3] != 0:
         return False
-    for fx in (0.05, 0.35, 0.65, 0.95):
+    for fx in (0.05, 0.2, 0.35, 0.5):
         x = int(w * fx) * bpp
         px = tuple(rows[h - 6][x:x + 3])
         if max(abs(px[i] - bg[i]) for i in range(3)) > 40:
@@ -154,7 +169,13 @@ def main() -> None:
         "width_inner": str(WIDTH - 1), "height_inner": str(HEIGHT - 1),
         "font_faces": font_faces(tokens["fonts"]["files"]),
         "font": tokens["fonts"]["family"],
+        "mono": tokens["fonts"]["mono"],
+        **data_uris(tokens["images"]),
     }
+    for theme, colors in tokens["themes"].items():
+        clash = shared.keys() & colors.keys()
+        if clash:
+            sys.exit(f"theme {theme!r} reuses names from content/images: {sorted(clash)}")
     with tempfile.TemporaryDirectory() as tmp:
         for theme, colors in tokens["themes"].items():
             values = {**shared, **colors}
