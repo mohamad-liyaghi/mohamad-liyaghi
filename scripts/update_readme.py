@@ -5,6 +5,9 @@
   newest posts from the Medium RSS feed.
 * Every "[repo](https://github.com/mohamad-liyaghi/<repo>) · ★ N" gets its
   current star count from the GitHub API.
+* Any known site host that is not the current one (content.site in
+  banner/tokens.json) is rewritten to the current one, so a domain move is
+  one line in tokens.json plus `python3 banner/build.py` for the PNGs.
 
 Standard library only. Each source is optional: if a fetch or parse fails,
 that part of the README is left exactly as it was and the script still
@@ -21,12 +24,21 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from datetime import timezone
 from pathlib import Path
 
-README = Path(__file__).resolve().parent.parent / "README.md"
+ROOT = Path(__file__).resolve().parent.parent
+README = ROOT / "README.md"
+TOKENS = ROOT / "banner" / "tokens.json"
 FEED_URL = "https://medium.com/feed/@el_mohamad"
+# For a local dry run against a saved copy of the feed.
+FEED_FILE = os.environ.get("MEDIUM_FEED_FILE")
 OWNER = "mohamad-liyaghi"
-POSTS = 6
+POSTS = 5
+# Only links to the owner's own posts make it into the README.
+POST_LINK_RE = re.compile(r"^https://medium\.com/@el_mohamad/[a-z0-9-]+$")
+# Every host the site has lived at; the current one comes from tokens.json.
+KNOWN_HOSTS = ("mohamad-liyaghi.ir", "elmohamad.dev")
 TIMEOUT = 20
 # Medium answers 403 to the default urllib agent.
 BROWSER_UA = (
@@ -63,7 +75,11 @@ def md_escape(text: str) -> str:
 
 def medium_block() -> str | None:
     try:
-        root = ET.fromstring(fetch(FEED_URL, {"User-Agent": BROWSER_UA}))
+        if FEED_FILE:
+            raw = Path(FEED_FILE).read_bytes()
+        else:
+            raw = fetch(FEED_URL, {"User-Agent": BROWSER_UA})
+        root = ET.fromstring(raw)
     except Exception as exc:  # network, HTTP or XML error
         warn(f"Medium feed unavailable, keeping the current list ({exc})")
         return None
@@ -73,14 +89,18 @@ def medium_block() -> str | None:
         title, link, date = (item.findtext(k) or "" for k in ("title", "link", "pubDate"))
         if not (title.strip() and link.strip() and date.strip()):
             continue
+        link = clean_link(link)
+        if not POST_LINK_RE.match(link):
+            warn(f"Skipping a feed item with an unexpected link: {link!r}")
+            continue
         try:
             when = email.utils.parsedate_to_datetime(date)
         except (TypeError, ValueError):
             continue
-        posts.append((when, title, clean_link(link)))
+        posts.append((when.astimezone(timezone.utc), title, link))
 
-    if not posts:
-        warn("Medium feed had no usable posts, keeping the current list")
+    if len(posts) < POSTS:
+        warn(f"Medium feed had {len(posts)} usable posts, keeping the current list")
         return None
 
     posts.sort(key=lambda p: p[0], reverse=True)
@@ -104,8 +124,32 @@ def star_count(repo: str) -> int | None:
         return None
 
 
+def current_host() -> str | None:
+    try:
+        host = json.loads(TOKENS.read_text(encoding="utf-8"))["content"]["site"].strip()
+    except Exception as exc:
+        warn(f"Could not read content.site from {TOKENS.name}, leaving hosts alone ({exc})")
+        return None
+    if host not in KNOWN_HOSTS:
+        warn(f"content.site {host!r} is not in KNOWN_HOSTS, leaving hosts alone")
+        return None
+    return host
+
+
+def stamp_host(text: str, host: str) -> str:
+    """Rewrite every other known host, as https://host and as bare text."""
+    for old in KNOWN_HOSTS:
+        if old != host:
+            text = re.sub(r"(?<![\w.-])" + re.escape(old) + r"(?![\w-])", host, text)
+    return text
+
+
 def main() -> int:
     text = original = README.read_text(encoding="utf-8")
+
+    host = current_host()
+    if host is not None:
+        text = stamp_host(text, host)
 
     block = medium_block()
     if block is not None:

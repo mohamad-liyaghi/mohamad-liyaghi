@@ -1,12 +1,15 @@
 name: Refresh README
 
-# Pulls the newest Medium posts and current star counts into README.md.
+# Every Monday at 06:10 UTC: pulls the five newest Medium posts and the
+# current star counts into README.md, and points site links at the host in
+# banner/tokens.json. Posts go out on Saturdays, so Monday catches each one.
 # scripts/update_readme.py leaves a section alone when its source is down,
 # so a failed fetch means no commit, never a broken profile.
+# Run it by hand from the Actions tab (workflow_dispatch) at any time.
 
 on:
   schedule:
-    - cron: "23 5 * * *"
+    - cron: "10 6 * * 1"
   workflow_dispatch:
 
 permissions:
