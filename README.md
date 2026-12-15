@@ -38,11 +38,11 @@ Zebracat's developer tools are public, and I maintain them.
 Notes on shipping LLM features that hold up outside a demo.
 
 <!-- MEDIUM:START -->
+- [Stop Measuring LLM Speed With One Number](https://medium.com/@el_mohamad/stop-measuring-llm-speed-with-one-number-093eae9aeda2) · Dec 12, 2026
+- [Stop Guessing Why Users Ask Again](https://medium.com/@el_mohamad/stop-guessing-why-users-ask-again-cef361d2cb00) · Dec 12, 2026
 - [Stop Counting Training Examples](https://medium.com/@el_mohamad/stop-counting-training-examples-2341b33a56fd) · Dec 5, 2026
 - [Stop Fine-Tuning LLMs Before You Know What Failed](https://medium.com/@el_mohamad/stop-fine-tuning-llms-before-you-know-what-failed-6e3a1eddb2f0) · Nov 28, 2026
 - [Stop Treating RAG and AI Agents Like Magic](https://medium.com/@el_mohamad/stop-treating-rag-and-ai-agents-like-magic-0882a234d209) · Nov 21, 2026
-- [Stop Treating Prompt Engineering Like Guesswork](https://medium.com/@el_mohamad/stop-treating-prompt-engineering-like-guesswork-777c617782c9) · Nov 14, 2026
-- [Stop Choosing LLMs by Leaderboard Scores](https://medium.com/@el_mohamad/stop-choosing-llms-by-leaderboard-scores-136ffd1dffec) · Nov 7, 2026
 <!-- MEDIUM:END -->
 
 All of it at **[medium.com/@el_mohamad](https://medium.com/@el_mohamad)**.
